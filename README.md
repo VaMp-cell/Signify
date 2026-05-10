@@ -1,16 +1,6 @@
 # Signify
 
-A new Flutter project.
-
-## Getting Started
-
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+🖐️ Gesture to Intent Translator (GTIT)Bridging the communication gap through real-time ML-powered gesture recognition.Gesture to Intent Translator is an accessibility-first mobile application developed to empower individuals with speech impairments. By utilizing on-device machine learning, the app translates hand gestures into spoken language and text in real-time, facilitating seamless daily interactions.🚀 Core Features📸 Real-Time ML InferenceCamera Overlay: Full-screen selfie/rear camera preview with real-time hand tracking.Confidence Thresholds: Adjustable sensitivity (default 0.75) to ensure high-accuracy translations.Visual Feedback: Huge, high-contrast labels (e.g., "WATER" in 48pt bold) with color-coded alerts (Green for needs, Red for SOS).🗣️ Inclusive CommunicationText-to-Speech (TTS): Integrated flutter_tts to announce intents instantly.History Logs: Automatically syncs detected gestures to Firebase Firestore for later review or sharing with caregivers.Emergency Mode: A triple-tap shortcut that triggers an SOS sequence, including location sharing and direct dialing.♿ Accessibility First (Material 3)High Contrast: Optimized for visual clarity with a dedicated Dark/Light mode toggle.Haptic Feedback: Physical vibrations upon successful gesture detection.VoiceOver/TalkBack: Comprehensive semantic labeling for screen readers.🛠️ Technical ArchitectureStackFrontend: FlutterFlow (Flutter Framework)Backend: Firebase (Authentication, Firestore, Storage)ML Engine: google_mlkit_hand_detection + Custom TFLite ModelsState Management: FlutterFlow Page/App StatePackage DependenciesPackagePurposecameraLive camera stream processingtflite_flutterOn-device inference for custom gesture modelsgoogle_mlkit_hand_detectionAccurate hand landmark trackingflutter_ttsMultilingual text-to-speech outputfont_awesome_flutterHigh-visibility iconography📱 App FlowSplash: 2-second fade-in transition with branded hand-to-speech bubble iconography.Auth: Minimalist login supporting Anonymous access for instant use or Email for history syncing.Onboarding: A 3-slide carousel teaching the user how to position their hand for optimal detection.Home (The Hub): Real-time detection screen with pulse animations and a confidence progress ring.History: List-view of past intents with swipe-to-delete and CSV export functionality.Settings: Granular control over TTS speed, voice (en-IN), and "Helper Mode" (camera flip).🔧 Installation & SetupClone the project:Bashgit clone https://github.com/your-username/gesture-translator.git
+Firebase Config:Create a Firebase project.Enable Anonymous and Email/Password Auth.Deploy Firestore rules (included in /rules).Model Assets:Place your .tflite model and labels.txt in the assets/ directory.Run:Bashflutter pub get
+flutter run
+🧪 Hackathon Demo GuideHelper vs. Performer: Use the toggle in Settings to switch between the front camera (Self-use) and back camera (Caregiver use).Sensitivity: If in a low-light environment, adjust the Confidence Slider to 0.60 for faster detection.Offline Mode: Turn off Wi-Fi to demonstrate the local TFLite inference and Firestore queuing system.📜 LicenseDistributed under the MIT License. See LICENSE for more information.Developed with ❤️ for accessibility and inclusion.
